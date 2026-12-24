@@ -1,8 +1,8 @@
-// Embervale — The Ashen Crown: an original open-world adventure entered for
-// make.fun's best-open-world-game bounty. The whole vale (village, river,
-// pinewood, lake, ruins, peaks, three shrines and a boss) lives in the single
-// self-contained game/index.html beside this file; this entrypoint hands that
-// game plus its screenshots to the grader via the vendored make.fun library.
+// Embervale — The Ashen Crown, entered for make.fun's open-world bounty.
+// One seamless vale: Emberbrook village, the river bridge, pinewood, lake,
+// ruins, snow peaks, three shrines to rekindle, and the Ashen Warden boss.
+// Everything playable ships as a single self-contained game/index.html;
+// this entrypoint copies it with the screenshots and builds the dossier.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -26,6 +26,9 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const GAME_TITLE = 'Embervale — The Ashen Crown';
+const GAME_TAGLINE = 'Rekindle the three shrines, then face the Ashen Warden.';
+console.log(`${GAME_TITLE}: ${GAME_TAGLINE}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
